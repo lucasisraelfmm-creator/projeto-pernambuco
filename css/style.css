@@ -1086,6 +1086,132 @@ h2, h3 { color: var(--azul); }
   .marca-texto small { display: none; }
 }
 
+
+/* =================== CONTEÚDO EXTRA (seções detalhadas) =================== */
+.secao-extra { margin-top: 5rem; }
+.secao-extra:first-child { margin-top: 0; }
+.secao-extra > h2 { margin-bottom: .6rem; }
+.secao-lead { max-width: 46rem; color: var(--cor-texto-suave); margin: 0 0 2rem; font-size: 1.1rem; }
+
+/* Texto corrido em duas colunas */
+.texto-colunas { columns: 2; column-gap: 3rem; }
+.texto-colunas p { margin: 0 0 1rem; break-inside: avoid; }
+.texto-colunas h3 { break-after: avoid; margin: 0 0 .4rem; font-size: 1.25rem; }
+
+/* Cartão só de texto (sem foto) */
+.cartao.texto { border-top: 4px solid var(--azul); }
+.cartao.texto:nth-child(3n+2) { border-top-color: var(--vermelho); }
+.cartao.texto:nth-child(3n+3) { border-top-color: var(--amarelo); }
+.cartao.texto h3 { margin: 0 0 .5rem; }
+.cartao.texto ul { margin: .75rem 0 0; padding-left: 1.1rem; font-size: .92rem; color: var(--cor-texto-suave); }
+.cartao.texto li + li { margin-top: .25rem; }
+.cartao-corpo p + p { margin-top: .6rem; }
+
+/* Tabelas */
+.tabela-rolar { overflow-x: auto; border: 1px solid var(--cor-borda); background: var(--cor-superficie); }
+.tabela { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 36rem; }
+.tabela caption { text-align: left; padding: .9rem 1rem; font-family: var(--fonte-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cor-texto-suave); border-bottom: 1px solid var(--cor-borda); }
+.tabela th, .tabela td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--cor-borda); vertical-align: top; }
+.tabela thead th { background: var(--azul); color: var(--branco); font-family: var(--fonte-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+.tabela tbody tr:nth-child(even) { background: var(--cor-claro); }
+.tabela tbody tr:hover { background: #fff6d8; }
+.tabela tbody th { font-family: var(--fonte-titulo); font-size: 1.05rem; color: var(--azul); font-weight: 600; }
+.tabela-nota { font-size: .82rem; color: var(--cor-texto-suave); margin: .6rem 0 0; }
+
+/* Perguntas que abrem e fecham (details/summary) */
+.sanfona { display: grid; gap: .6rem; }
+.sanfona details { border: 1px solid var(--cor-borda); background: var(--cor-superficie); }
+.sanfona summary {
+  cursor: pointer; list-style: none; padding: 1rem 3rem 1rem 1.2rem; position: relative;
+  font-family: var(--fonte-titulo); font-size: 1.15rem; font-weight: 600; color: var(--azul);
+}
+.sanfona summary::-webkit-details-marker { display: none; }
+.sanfona summary::after {
+  content: "+"; position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%);
+  font-family: var(--fonte-mono); font-size: 1.4rem; color: var(--vermelho); transition: transform var(--transicao);
+}
+.sanfona details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.sanfona details[open] summary { border-bottom: 1px solid var(--cor-borda); }
+.sanfona summary:hover { background: var(--cor-claro); }
+.sanfona .resposta { padding: 1rem 1.2rem 1.2rem; }
+.sanfona .resposta p { margin: 0 0 .6rem; color: var(--cor-texto-suave); }
+.sanfona .resposta p:last-child, .sanfona .resposta ul:last-child { margin-bottom: 0; }
+.sanfona .resposta ul { color: var(--cor-texto-suave); padding-left: 1.1rem; }
+.sanfona.duas { grid-template-columns: 1fr 1fr; align-items: start; }
+
+/* Glossário */
+.glossario { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; margin: 0; }
+.glossario div { border-top: 1px solid var(--cor-borda); padding: .8rem 0; }
+.glossario dt { font-family: var(--fonte-titulo); font-size: 1.2rem; font-weight: 700; color: var(--vermelho); font-style: italic; }
+.glossario dd { margin: .1rem 0 0; font-size: .93rem; color: var(--cor-texto-suave); }
+
+/* Citação */
+.citacao {
+  margin: 3rem 0 0; padding: 2rem 2.2rem; background: var(--azul); color: var(--branco);
+  border-left: 8px solid var(--amarelo);
+}
+.citacao p { font-family: var(--fonte-titulo); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.4; margin: 0 0 .8rem; }
+.citacao cite { font-family: var(--fonte-mono); font-style: normal; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--amarelo); }
+
+/* Roteiros / passos numerados */
+.passos { list-style: none; margin: 0; padding: 0; counter-reset: passo; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.passos > li { counter-increment: passo; background: var(--cor-superficie); border: 1px solid var(--cor-borda); padding: 1.5rem 1.5rem 1.5rem 4.6rem; position: relative; }
+.passos > li::before {
+  content: counter(passo); position: absolute; left: 1.2rem; top: 1.3rem; width: 2.4rem; height: 2.4rem;
+  display: grid; place-items: center; background: var(--vermelho); color: var(--branco);
+  font-family: var(--fonte-titulo); font-size: 1.3rem; font-weight: 700;
+}
+.passos h3 { margin: 0 0 .2rem; }
+.passos .duracao { font-family: var(--fonte-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--vermelho); }
+.passos p { margin: .5rem 0 0; color: var(--cor-texto-suave); font-size: .95rem; }
+.passos ul { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--cor-texto-suave); font-size: .92rem; }
+
+/* Calendário de festas */
+.calendario { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.calendario li { background: var(--cor-superficie); border: 1px solid var(--cor-borda); padding: 1.2rem; }
+.calendario .mes { display: inline-block; background: var(--amarelo); color: var(--cor-texto); font-family: var(--fonte-mono); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .2rem .5rem; margin-bottom: .6rem; }
+.calendario h3 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.calendario p { margin: 0; font-size: .9rem; color: var(--cor-texto-suave); }
+
+/* Lista de fatos numerados */
+.fatos { list-style: none; margin: 0; padding: 0; counter-reset: fato; columns: 2; column-gap: 2.5rem; }
+.fatos li { counter-increment: fato; break-inside: avoid; padding: .9rem 0 .9rem 3.2rem; position: relative; border-top: 1px solid var(--cor-borda); }
+.fatos li::before { content: counter(fato, decimal-leading-zero); position: absolute; left: 0; top: .85rem; font-family: var(--fonte-mono); font-weight: 700; color: var(--vermelho); }
+.fatos strong { color: var(--azul); }
+
+/* Faixa de destaque com números grandes */
+.faixa-numeros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--cor-borda); background: var(--cor-superficie); }
+.faixa-numeros li { padding: 1.4rem; display: flex; flex-direction: column; }
+.faixa-numeros li + li { border-left: 1px solid var(--cor-borda); }
+.faixa-numeros strong { font-family: var(--fonte-titulo); font-size: 2.2rem; color: var(--vermelho); line-height: 1.1; }
+.faixa-numeros span { font-size: .9rem; color: var(--cor-texto-suave); }
+
+/* Pessoas (nomes em destaque) */
+.pessoas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.pessoas li { border-left: 4px solid var(--amarelo); background: var(--cor-claro); padding: 1rem 1.2rem; }
+.bloco.claro .pessoas li { background: var(--cor-superficie); }
+.pessoas strong { display: block; font-family: var(--fonte-titulo); font-size: 1.2rem; color: var(--azul); }
+.pessoas em { display: block; font-style: normal; font-family: var(--fonte-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--vermelho); margin-bottom: .3rem; }
+.pessoas span { font-size: .92rem; color: var(--cor-texto-suave); }
+
+/* Caixa de dica / atenção */
+.aviso { border: 2px dashed var(--vermelho); background: var(--cor-destaque-clara); padding: 1.2rem 1.4rem; margin-top: 2rem; }
+.aviso strong:first-child { font-family: var(--fonte-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--vermelho); display: block; margin-bottom: .3rem; }
+.aviso p { margin: 0; }
+
+@media (max-width: 900px) {
+  .texto-colunas, .fatos { columns: 1; }
+  .glossario, .pessoas { grid-template-columns: 1fr 1fr; }
+  .passos, .sanfona.duas { grid-template-columns: 1fr; }
+  .calendario, .faixa-numeros { grid-template-columns: 1fr 1fr; }
+  .faixa-numeros li + li { border-left: 0; }
+  .faixa-numeros li { border-top: 1px solid var(--cor-borda); }
+}
+@media (max-width: 600px) {
+  .glossario, .pessoas, .calendario, .faixa-numeros { grid-template-columns: 1fr; }
+  .citacao { padding: 1.5rem; }
+}
+
 /* Quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

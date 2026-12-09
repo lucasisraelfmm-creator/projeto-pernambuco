@@ -25,6 +25,18 @@ Partes que mexem (feitas so com CSS):
 - Cartoes que viram (cidades e curiosidades)
 - Menu que abre e fecha no celular
 - Creditos das fotos que abrem e fecham no rodape
+- Perguntas frequentes e quiz que abrem e fecham (details/summary)
+
+Secoes detalhadas adicionadas em todas as paginas:
+inicio (regioes, simbolos, economia, calendario de festas, perguntas),
+localizacao (mesorregioes, distancias, clima), cidades (mais populosas,
+outras cidades, apelidos), turismo (praias, museus, roteiros),
+gastronomia (heranças, mais pratos, frutas e bebidas, receita, mercados),
+cultura (frevo, carnaval, Sao Joao, artistas, artesanato, glossario),
+historia (povos indigenas, acucar, Brasil holandes, revoltas, personagens),
+esportes (classicos, clubes, atletas, outros esportes, Copa 2014),
+natureza (biomas, fauna e flora, rios, parques, transposicao),
+curiosidades (20 curiosidades e quiz).
 
 Paleta: azul #0055A5, vermelho #D32F2F, amarelo #FBC02D, branco #FFFFFF
 Fontes: Alegreya (titulos), Nunito Sans (textos), Space Grotesk (etiquetas)
